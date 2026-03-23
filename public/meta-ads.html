@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meta Ads Publisher</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #0f0f1a;
+        color: #e0e0f0;
+        min-height: 100vh;
+        padding: 2rem 1rem;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .logo {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #1877f2, #42b72a);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      h1 span {
+        color: #1877f2;
+      }
+
+      .subtitle {
+        color: #8888aa;
+        margin-top: 0.2rem;
+        font-size: 0.9rem;
+      }
+
+      .nav-links {
+        margin-left: auto;
+      }
+
+      .nav-links a {
+        color: #8888aa;
+        text-decoration: none;
+        font-size: 0.85rem;
+      }
+
+      .nav-links a:hover {
+        color: #1877f2;
+      }
+
+      .card {
+        background: #1a1a2e;
+        border: 1px solid #2a2a4a;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .card-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .badge {
+        background: #1877f2;
+        color: white;
+        font-size: 0.7rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 20px;
+        font-weight: 700;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .form-grid.cols-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .form-group.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #9999bb;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      label .required {
+        color: #ff4444;
+        margin-left: 0.2rem;
+      }
+
+      label .hint {
+        color: #666688;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0;
+        margin-left: 0.3rem;
+      }
+
+      input,
+      select,
+      textarea {
+        background: #0f0f1a;
+        border: 1px solid #2a2a4a;
+        border-radius: 8px;
+        color: #e0e0f0;
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+        transition: border-color 0.2s;
+        width: 100%;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #1877f2;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #444466;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+        font-family: inherit;
+      }
+
+      .char-counter {
+        text-align: right;
+        font-size: 0.75rem;
+        color: #555577;
+        margin-top: -0.2rem;
+      }
+
+      .char-counter.warn {
+        color: #ff8800;
+      }
+
+      .char-counter.over {
+        color: #ff4444;
+      }
+
+      .image-upload-area {
+        border: 2px dashed #2a2a4a;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+        position: relative;
+      }
+
+      .image-upload-area:hover {
+        border-color: #1877f2;
+        background: rgba(24, 119, 242, 0.05);
+      }
+
+      .image-upload-area input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+
+      .image-preview {
+        max-width: 100%;
+        max-height: 200px;
+        border-radius: 8px;
+        margin-top: 0.5rem;
+        display: none;
+      }
+
+      .upload-hint {
+        color: #666688;
+        font-size: 0.85rem;
+      }
+
+      .upload-hint strong {
+        color: #1877f2;
+      }
+
+      .targeting-presets {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.5rem;
+      }
+
+      .preset-btn {
+        background: #0f0f1a;
+        border: 1px solid #2a2a4a;
+        border-radius: 6px;
+        color: #9999bb;
+        padding: 0.3rem 0.7rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .preset-btn:hover,
+      .preset-btn.active {
+        border-color: #1877f2;
+        color: #1877f2;
+        background: rgba(24, 119, 242, 0.1);
+      }
+
+      .submit-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #1877f2, #0e5bbf);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 1rem;
+        cursor: pointer;
+        transition: opacity 0.2s, transform 0.1s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .submit-btn:hover:not(:disabled) {
+        opacity: 0.9;
+      }
+
+      .submit-btn:active:not(:disabled) {
+        transform: scale(0.99);
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .result-box {
+        display: none;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .result-box.success {
+        background: rgba(66, 183, 42, 0.1);
+        border: 1px solid rgba(66, 183, 42, 0.3);
+      }
+
+      .result-box.error {
+        background: rgba(255, 68, 68, 0.1);
+        border: 1px solid rgba(255, 68, 68, 0.3);
+      }
+
+      .result-title {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+      }
+
+      .result-box.success .result-title {
+        color: #42b72a;
+      }
+
+      .result-box.error .result-title {
+        color: #ff4444;
+      }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+
+      .result-item {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 0.8rem;
+      }
+
+      .result-item-label {
+        font-size: 0.75rem;
+        color: #666688;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.3rem;
+      }
+
+      .result-item-value {
+        font-family: "Monaco", "Menlo", monospace;
+        font-size: 0.85rem;
+        color: #42b72a;
+        word-break: break-all;
+      }
+
+      .error-message {
+        font-family: "Monaco", "Menlo", monospace;
+        font-size: 0.8rem;
+        color: #ff8888;
+        white-space: pre-wrap;
+      }
+
+      .spinner {
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .steps-progress {
+        display: none;
+        margin-top: 1rem;
+      }
+
+      .step-item {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.5rem 0;
+        color: #555577;
+        font-size: 0.85rem;
+        transition: color 0.3s;
+      }
+
+      .step-item.active {
+        color: #e0e0f0;
+      }
+
+      .step-item.done {
+        color: #42b72a;
+      }
+
+      .step-icon {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #2a2a4a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.65rem;
+        flex-shrink: 0;
+        transition: background 0.3s;
+      }
+
+      .step-item.active .step-icon {
+        background: #1877f2;
+      }
+
+      .step-item.done .step-icon {
+        background: #42b72a;
+      }
+
+      .status-warning {
+        background: rgba(255, 136, 0, 0.1);
+        border: 1px solid rgba(255, 136, 0, 0.3);
+        border-radius: 8px;
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+        color: #ff8800;
+        margin-bottom: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      @media (max-width: 640px) {
+        .form-grid,
+        .form-grid.cols-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .result-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo">📘</div>
+        <div>
+          <h1><span>Meta</span> Ads Publisher</h1>
+          <p class="subtitle">Facebook & Instagram Ads über die Marketing API erstellen</p>
+        </div>
+        <div class="nav-links">
+          <a href="/">← LinkedIn Ads</a>
+        </div>
+      </header>
+
+      <div class="status-warning">
+        ⚠️ <span>Alle Ads werden standardmäßig im Status <strong>PAUSED</strong> erstellt – du kannst sie im Meta Ads Manager prüfen und dann manuell aktivieren.</span>
+      </div>
+
+      <!-- API Credentials -->
+      <div class="card">
+        <div class="card-title">🔑 API Zugangsdaten</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Access Token <span class="required">*</span></label>
+            <input type="password" id="access_token" placeholder="EAABsbCS..." autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label>Ad Account ID <span class="required">*</span></label>
+            <input type="text" id="ad_account_id" placeholder="act_123456789" />
+          </div>
+          <div class="form-group">
+            <label>Facebook Page ID <span class="required">*</span></label>
+            <input type="text" id="page_id" placeholder="123456789" />
+          </div>
+          <div class="form-group">
+            <label>Instagram Actor ID <span class="hint">(optional)</span></label>
+            <input type="text" id="instagram_actor_id" placeholder="987654321" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign -->
+      <div class="card">
+        <div class="card-title">📣 Kampagne</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Kampagnenname <span class="required">*</span></label>
+            <input type="text" id="campaign_name" placeholder="Trusted Shops – Awareness Q1 2024" />
+          </div>
+          <div class="form-group">
+            <label>Kampagnenziel <span class="required">*</span></label>
+            <select id="campaign_objective">
+              <option value="TRAFFIC">Traffic</option>
+              <option value="AWARENESS">Bekanntheit</option>
+              <option value="ENGAGEMENT">Engagement</option>
+              <option value="LEADS">Leads</option>
+              <option value="SALES">Sales / Conversions</option>
+              <option value="APP_PROMOTION">App-Promotion</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Sonderkategorie</label>
+            <select id="special_ad_categories">
+              <option value="">Keine</option>
+              <option value="CREDIT">Kredit</option>
+              <option value="EMPLOYMENT">Beschäftigung</option>
+              <option value="HOUSING">Wohnen</option>
+              <option value="ISSUES_ELECTIONS_POLITICS">Politik</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ad Set / Budget -->
+      <div class="card">
+        <div class="card-title">💰 Ad Set & Budget</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Ad Set Name <span class="required">*</span></label>
+            <input type="text" id="ad_set_name" placeholder="DE – 25-45 – Traffic" />
+          </div>
+          <div class="form-group">
+            <label>Budget-Typ <span class="required">*</span></label>
+            <select id="budget_type">
+              <option value="daily">Tagesbudget</option>
+              <option value="lifetime">Laufzeitbudget</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Budget <span class="required">*</span> <span class="hint">(in EUR, z.B. 10.00)</span></label>
+            <input type="number" id="budget_amount" placeholder="10.00" min="1" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Optimierungsziel <span class="required">*</span></label>
+            <select id="optimization_goal">
+              <option value="LINK_CLICKS">Link Clicks</option>
+              <option value="REACH">Reichweite</option>
+              <option value="IMPRESSIONS">Impressionen</option>
+              <option value="LANDING_PAGE_VIEWS">Landing Page Views</option>
+              <option value="LEAD_GENERATION">Lead Generation</option>
+              <option value="CONVERSIONS">Conversions</option>
+              <option value="POST_ENGAGEMENT">Post Engagement</option>
+              <option value="PAGE_LIKES">Page Likes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Abrechnungsereignis</label>
+            <select id="billing_event">
+              <option value="IMPRESSIONS">Impressionen (CPM)</option>
+              <option value="LINK_CLICKS">Klicks (CPC)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Startdatum <span class="required">*</span></label>
+            <input type="datetime-local" id="start_time" />
+          </div>
+          <div class="form-group">
+            <label>Enddatum <span class="hint">(nur bei Laufzeitbudget)</span></label>
+            <input type="datetime-local" id="end_time" />
+          </div>
+        </div>
+
+        <!-- Targeting -->
+        <div style="margin-top: 1rem">
+          <label style="display: block; margin-bottom: 0.5rem">Targeting <span class="required">*</span></label>
+          <div class="targeting-presets">
+            <button class="preset-btn active" data-preset="germany_all">🇩🇪 DE (18–65)</button>
+            <button class="preset-btn" data-preset="germany_18_35">🇩🇪 DE (18–35)</button>
+            <button class="preset-btn" data-preset="dach_all">🇩🇪🇦🇹🇨🇭 DACH (18–65)</button>
+            <button class="preset-btn" data-preset="custom">Benutzerdefiniert</button>
+          </div>
+          <textarea id="targeting_json" rows="4" placeholder='{ "geo_locations": { "countries": ["DE"] }, "age_min": 18, "age_max": 65 }' style="font-family: monospace; font-size: 0.8rem"></textarea>
+        </div>
+      </div>
+
+      <!-- Creative / Anzeigeninhalt -->
+      <div class="card">
+        <div class="card-title">🎨 Anzeigeninhalt (Creative)</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Creative Name <span class="required">*</span></label>
+            <input type="text" id="creative_name" placeholder="Trusted Shops – Banner V1" />
+          </div>
+
+          <!-- Image Upload -->
+          <div class="form-group full">
+            <label>Anzeigenbild <span class="required">*</span></label>
+            <div class="image-upload-area" id="uploadArea">
+              <input type="file" id="image_file" accept="image/*" />
+              <div id="uploadHint" class="upload-hint">
+                <strong>Bild auswählen</strong> oder hierher ziehen<br />
+                <span style="font-size: 0.75rem">JPG, PNG, GIF · Empfohlen: 1200×628px (1.91:1) für Feed</span>
+              </div>
+              <img id="image_preview" class="image-preview" alt="Vorschau" />
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label>Haupttext (Primary Text) <span class="required">*</span> <span class="hint">max. 125 Zeichen</span></label>
+            <textarea id="primary_text" maxlength="2200" placeholder="Entdecke, warum über 35.000 Shops auf Trusted Shops setzen. Starte jetzt deinen kostenlosen Test."></textarea>
+            <div class="char-counter" id="primary_text_counter">0 / 125</div>
+          </div>
+
+          <div class="form-group">
+            <label>Überschrift (Headline) <span class="required">*</span> <span class="hint">max. 40 Zeichen</span></label>
+            <input type="text" id="headline" maxlength="255" placeholder="Sicher einkaufen mit Trusted Shops" />
+            <div class="char-counter" id="headline_counter">0 / 40</div>
+          </div>
+
+          <div class="form-group">
+            <label>Beschreibung <span class="hint">optional · max. 30 Zeichen</span></label>
+            <input type="text" id="description" maxlength="255" placeholder="Käuferschutz inklusive" />
+            <div class="char-counter" id="description_counter">0 / 30</div>
+          </div>
+
+          <div class="form-group">
+            <label>Ziel-URL <span class="required">*</span></label>
+            <input type="url" id="link_url" placeholder="https://www.trustedshops.de" />
+          </div>
+
+          <div class="form-group">
+            <label>Call to Action <span class="required">*</span></label>
+            <select id="call_to_action_type">
+              <option value="LEARN_MORE">Mehr erfahren</option>
+              <option value="SHOP_NOW">Jetzt kaufen</option>
+              <option value="SIGN_UP">Registrieren</option>
+              <option value="GET_OFFER">Angebot holen</option>
+              <option value="CONTACT_US">Kontakt aufnehmen</option>
+              <option value="BOOK_NOW">Jetzt buchen</option>
+              <option value="SUBSCRIBE">Abonnieren</option>
+              <option value="DOWNLOAD">Herunterladen</option>
+              <option value="GET_QUOTE">Angebot anfordern</option>
+              <option value="APPLY_NOW">Jetzt bewerben</option>
+              <option value="ORDER_NOW">Jetzt bestellen</option>
+              <option value="NO_BUTTON">Kein Button</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ad -->
+      <div class="card">
+        <div class="card-title">📋 Ad</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Ad Name <span class="required">*</span></label>
+            <input type="text" id="ad_name" placeholder="Trusted Shops – V1 – DE" />
+          </div>
+          <div class="form-group">
+            <label>Ad Status</label>
+            <select id="ad_status">
+              <option value="PAUSED">PAUSED (empfohlen)</option>
+              <option value="ACTIVE">ACTIVE (sofort live)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="publishAd()">
+        <span>📤 Meta Ad erstellen & veröffentlichen</span>
+      </button>
+
+      <!-- Progress -->
+      <div class="steps-progress" id="stepsProgress">
+        <div class="step-item" id="step1">
+          <div class="step-icon">1</div>
+          <span>Bild hochladen</span>
+        </div>
+        <div class="step-item" id="step2">
+          <div class="step-icon">2</div>
+          <span>Kampagne erstellen</span>
+        </div>
+        <div class="step-item" id="step3">
+          <div class="step-icon">3</div>
+          <span>Ad Set erstellen</span>
+        </div>
+        <div class="step-item" id="step4">
+          <div class="step-icon">4</div>
+          <span>Ad Creative erstellen</span>
+        </div>
+        <div class="step-item" id="step5">
+          <div class="step-icon">5</div>
+          <span>Ad erstellen</span>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="result-box" id="resultBox">
+        <div class="result-title" id="resultTitle"></div>
+        <div id="resultContent"></div>
+      </div>
+    </div>
+
+    <script>
+      // Preset-Targeting
+      const TARGETING_PRESETS = {
+        germany_all: { geo_locations: { countries: ["DE"] }, age_min: 18, age_max: 65 },
+        germany_18_35: { geo_locations: { countries: ["DE"] }, age_min: 18, age_max: 35 },
+        dach_all: { geo_locations: { countries: ["DE", "AT", "CH"] }, age_min: 18, age_max: 65 },
+      };
+
+      let selectedPreset = "germany_all";
+      let imageBase64 = null;
+
+      // Preset-Buttons
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedPreset = btn.dataset.preset;
+          const ta = document.getElementById("targeting_json");
+          if (selectedPreset !== "custom") {
+            ta.value = JSON.stringify(TARGETING_PRESETS[selectedPreset], null, 2);
+            ta.readOnly = true;
+          } else {
+            ta.readOnly = false;
+            ta.value = "";
+          }
+        });
+      });
+
+      // Initialen Preset setzen
+      document.getElementById("targeting_json").value = JSON.stringify(TARGETING_PRESETS.germany_all, null, 2);
+      document.getElementById("targeting_json").readOnly = true;
+
+      // Standarddatum: jetzt + 1 Stunde
+      const now = new Date();
+      now.setHours(now.getHours() + 1);
+      document.getElementById("start_time").value = now.toISOString().slice(0, 16);
+
+      // Char Counter
+      function setupCounter(inputId, counterId, max) {
+        const el = document.getElementById(inputId);
+        const counter = document.getElementById(counterId);
+        el.addEventListener("input", () => {
+          const len = el.value.length;
+          counter.textContent = `${len} / ${max}`;
+          counter.className = "char-counter" + (len > max ? " over" : len > max * 0.8 ? " warn" : "");
+        });
+      }
+
+      setupCounter("primary_text", "primary_text_counter", 125);
+      setupCounter("headline", "headline_counter", 40);
+      setupCounter("description", "description_counter", 30);
+
+      // Bild-Upload
+      const imageFile = document.getElementById("image_file");
+      const imagePreview = document.getElementById("image_preview");
+      const uploadHint = document.getElementById("uploadHint");
+
+      imageFile.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          // Base64 ohne Prefix
+          const fullBase64 = ev.target.result;
+          imageBase64 = fullBase64.split(",")[1];
+
+          imagePreview.src = fullBase64;
+          imagePreview.style.display = "block";
+          uploadHint.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Datum → ISO mit Offset
+      function toISOWithOffset(datetimeLocalValue) {
+        if (!datetimeLocalValue) return null;
+        const d = new Date(datetimeLocalValue);
+        const offset = -d.getTimezoneOffset();
+        const sign = offset >= 0 ? "+" : "-";
+        const pad = (n) => String(Math.abs(n)).padStart(2, "0");
+        const hours = pad(Math.floor(Math.abs(offset) / 60));
+        const minutes = pad(Math.abs(offset) % 60);
+        return d.toISOString().slice(0, 19) + sign + hours + ":" + minutes;
+      }
+
+      // Schritte simulieren (Konsolen-Log Ersatz für UI)
+      const stepMessages = [
+        "Bild hochladen",
+        "Kampagne erstellen",
+        "Ad Set erstellen",
+        "Ad Creative erstellen",
+        "Ad erstellen",
+      ];
+
+      let currentStep = 0;
+      let stepInterval = null;
+
+      function startStepAnimation() {
+        currentStep = 0;
+        document.querySelectorAll(".step-item").forEach((s) => {
+          s.className = "step-item";
+        });
+        document.getElementById("stepsProgress").style.display = "block";
+        activateStep(0);
+
+        // Schätz-Timing: 2s pro Schritt
+        stepInterval = setInterval(() => {
+          if (currentStep < 4) {
+            doneStep(currentStep);
+            currentStep++;
+            activateStep(currentStep);
+          }
+        }, 2500);
+      }
+
+      function activateStep(n) {
+        const el = document.getElementById(`step${n + 1}`);
+        if (el) el.classList.add("active");
+      }
+
+      function doneStep(n) {
+        const el = document.getElementById(`step${n + 1}`);
+        if (el) {
+          el.classList.remove("active");
+          el.classList.add("done");
+          el.querySelector(".step-icon").textContent = "✓";
+        }
+      }
+
+      function stopStepAnimation(success) {
+        if (stepInterval) clearInterval(stepInterval);
+        if (success) {
+          for (let i = 0; i <= 4; i++) doneStep(i);
+        }
+      }
+
+      async function publishAd() {
+        const btn = document.getElementById("submitBtn");
+        const resultBox = document.getElementById("resultBox");
+
+        // Validierung
+        if (!imageBase64) {
+          alert("Bitte ein Bild hochladen.");
+          return;
+        }
+
+        const budgetEur = parseFloat(document.getElementById("budget_amount").value);
+        if (!budgetEur || budgetEur <= 0) {
+          alert("Bitte ein gültiges Budget eingeben (in EUR).");
+          return;
+        }
+
+        let targeting;
+        const targetingJson = document.getElementById("targeting_json").value.trim();
+        try {
+          targeting = JSON.parse(targetingJson);
+        } catch {
+          alert("Targeting JSON ist ungültig. Bitte Syntax prüfen.");
+          return;
+        }
+
+        const specialCat = document.getElementById("special_ad_categories").value;
+
+        const payload = {
+          access_token: document.getElementById("access_token").value.trim(),
+          ad_account_id: document.getElementById("ad_account_id").value.trim(),
+          page_id: document.getElementById("page_id").value.trim(),
+          instagram_actor_id: document.getElementById("instagram_actor_id").value.trim() || undefined,
+
+          campaign_name: document.getElementById("campaign_name").value.trim(),
+          campaign_objective: document.getElementById("campaign_objective").value,
+          special_ad_categories: specialCat ? [specialCat] : [],
+
+          ad_set_name: document.getElementById("ad_set_name").value.trim(),
+          budget_type: document.getElementById("budget_type").value,
+          budget_amount: Math.round(budgetEur * 100), // EUR → Cent
+          start_time: toISOWithOffset(document.getElementById("start_time").value),
+          end_time: toISOWithOffset(document.getElementById("end_time").value) || undefined,
+          optimization_goal: document.getElementById("optimization_goal").value,
+          billing_event: document.getElementById("billing_event").value,
+          targeting,
+
+          creative_name: document.getElementById("creative_name").value.trim(),
+          image_base64: imageBase64,
+          image_name: document.getElementById("image_file").files[0]?.name || "image.jpg",
+          primary_text: document.getElementById("primary_text").value.trim(),
+          headline: document.getElementById("headline").value.trim(),
+          description: document.getElementById("description").value.trim() || undefined,
+          link_url: document.getElementById("link_url").value.trim(),
+          call_to_action_type: document.getElementById("call_to_action_type").value,
+
+          ad_name: document.getElementById("ad_name").value.trim(),
+          ad_status: document.getElementById("ad_status").value,
+        };
+
+        // UI: Loading
+        btn.disabled = true;
+        btn.innerHTML = '<div class="spinner"></div><span>Ad wird erstellt...</span>';
+        resultBox.style.display = "none";
+        startStepAnimation();
+
+        try {
+          const resp = await fetch("/api/meta-ads/publish", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await resp.json();
+          stopStepAnimation(data.success);
+
+          resultBox.style.display = "block";
+
+          if (data.success) {
+            resultBox.className = "result-box success";
+            document.getElementById("resultTitle").textContent = "✅ Meta Ad wurde erfolgreich erstellt!";
+            document.getElementById("resultContent").innerHTML = `
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="result-item-label">Campaign ID</div>
+                  <div class="result-item-value">${data.data.campaign_id}</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-item-label">Ad Set ID</div>
+                  <div class="result-item-value">${data.data.ad_set_id}</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-item-label">Creative ID</div>
+                  <div class="result-item-value">${data.data.creative_id}</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-item-label">Ad ID</div>
+                  <div class="result-item-value">${data.data.ad_id}</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-item-label">Image Hash</div>
+                  <div class="result-item-value">${data.data.image_hash}</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-item-label">Status</div>
+                  <div class="result-item-value">${payload.ad_status}</div>
+                </div>
+              </div>
+              <p style="margin-top: 1rem; font-size: 0.85rem; color: #666688;">
+                👉 Öffne den <a href="https://adsmanager.facebook.com" target="_blank" style="color: #1877f2">Meta Ads Manager</a>, um die Ad zu prüfen und zu aktivieren.
+              </p>
+            `;
+          } else {
+            resultBox.className = "result-box error";
+            document.getElementById("resultTitle").textContent = "❌ Fehler beim Erstellen der Ad";
+            const metaErr = data.meta_error
+              ? `\n\nMeta Error Code: ${data.meta_error.code}\nTyp: ${data.meta_error.type}`
+              : "";
+            document.getElementById("resultContent").innerHTML = `
+              <div class="error-message">${data.error}${metaErr}</div>
+            `;
+          }
+        } catch (err) {
+          stopStepAnimation(false);
+          resultBox.style.display = "block";
+          resultBox.className = "result-box error";
+          document.getElementById("resultTitle").textContent = "❌ Netzwerkfehler";
+          document.getElementById("resultContent").innerHTML = `<div class="error-message">${err.message}</div>`;
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<span>📤 Meta Ad erstellen & veröffentlichen</span>';
+        }
+      }
+    </script>
+  </body>
+</html>
